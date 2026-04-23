@@ -60,266 +60,208 @@ class ChalkBuilder:
     # General style function
 
     def style(self, code: Union[Code, Ansi16Code]) -> "ChalkBuilder":
-        if self._mode != ColorMode.AllOff:
-            if isinstance(code, Ansi16Code):
-                code = Code(on=wrap_ansi_16(code.on), off=wrap_ansi_16(code.off))
-            self._codes.append(code)
-        return self
+        pass
 
     # Modifiers
 
     @property
     def reset(self) -> "ChalkBuilder":
-        self.style(Mod.reset)
-        return self
+        pass
 
     @property
     def bold(self) -> "ChalkBuilder":
-        self.style(Mod.bold)
-        return self
+        pass
 
     @property
     def dim(self) -> "ChalkBuilder":
-        self.style(Mod.dim)
-        return self
+        pass
 
     @property
     def italic(self) -> "ChalkBuilder":
-        self.style(Mod.italic)
-        return self
+        pass
 
     @property
     def underline(self) -> "ChalkBuilder":
-        self.style(Mod.underline)
-        return self
+        pass
 
     @property
     def overline(self) -> "ChalkBuilder":
-        self.style(Mod.overline)
-        return self
+        pass
 
     @property
     def inverse(self) -> "ChalkBuilder":
-        self.style(Mod.inverse)
-        return self
+        pass
 
     @property
     def hidden(self) -> "ChalkBuilder":
-        self.style(Mod.hidden)
-        return self
+        pass
 
     @property
     def strikethrough(self) -> "ChalkBuilder":
-        self.style(Mod.strikethrough)
-        return self
+        pass
 
     @property
     def visible(self) -> "ChalkBuilder":
-        self._only_visible_if_supported = True
-        return self
+        pass
 
     # Foreground colors
 
     @property
     def black(self) -> "ChalkBuilder":
-        self.style(Color.black)
-        return self
+        pass
 
     @property
     def red(self) -> "ChalkBuilder":
-        self.style(Color.red)
-        return self
+        pass
 
     @property
     def green(self) -> "ChalkBuilder":
-        self.style(Color.green)
-        return self
+        pass
 
     @property
     def yellow(self) -> "ChalkBuilder":
-        self.style(Color.yellow)
-        return self
+        pass
 
     @property
     def blue(self) -> "ChalkBuilder":
-        self.style(Color.blue)
-        return self
+        pass
 
     @property
     def magenta(self) -> "ChalkBuilder":
-        self.style(Color.magenta)
-        return self
+        pass
 
     @property
     def cyan(self) -> "ChalkBuilder":
-        self.style(Color.cyan)
-        return self
+        pass
 
     @property
     def white(self) -> "ChalkBuilder":
-        self.style(Color.white)
-        return self
+        pass
 
     @property
     def black_bright(self) -> "ChalkBuilder":
-        self.style(Color.black_bright)
-        return self
+        pass
 
     @property
     def red_bright(self) -> "ChalkBuilder":
-        self.style(Color.red_bright)
-        return self
+        pass
 
     @property
     def green_bright(self) -> "ChalkBuilder":
-        self.style(Color.green_bright)
-        return self
+        pass
 
     @property
     def yellow_bright(self) -> "ChalkBuilder":
-        self.style(Color.yellow_bright)
-        return self
+        pass
 
     @property
     def blue_bright(self) -> "ChalkBuilder":
-        self.style(Color.blue_bright)
-        return self
+        pass
 
     @property
     def magenta_bright(self) -> "ChalkBuilder":
-        self.style(Color.magenta_bright)
-        return self
+        pass
 
     @property
     def cyan_bright(self) -> "ChalkBuilder":
-        self.style(Color.cyan_bright)
-        return self
+        pass
 
     @property
     def white_bright(self) -> "ChalkBuilder":
-        self.style(Color.white_bright)
-        return self
+        pass
 
     @property
     def gray(self) -> "ChalkBuilder":
-        self.style(Color.gray)
-        return self
+        pass
 
     @property
     def grey(self) -> "ChalkBuilder":
-        self.style(Color.grey)
-        return self
+        pass
 
     # Background colors
 
     @property
     def bg_black(self) -> "ChalkBuilder":
-        self.style(BgColor.black)
-        return self
+        pass
 
     @property
     def bg_red(self) -> "ChalkBuilder":
-        self.style(BgColor.red)
-        return self
+        pass
 
     @property
     def bg_green(self) -> "ChalkBuilder":
-        self.style(BgColor.green)
-        return self
+        pass
 
     @property
     def bg_yellow(self) -> "ChalkBuilder":
-        self.style(BgColor.yellow)
-        return self
+        pass
 
     @property
     def bg_blue(self) -> "ChalkBuilder":
-        self.style(BgColor.blue)
-        return self
+        pass
 
     @property
     def bg_magenta(self) -> "ChalkBuilder":
-        self.style(BgColor.magenta)
-        return self
+        pass
 
     @property
     def bg_cyan(self) -> "ChalkBuilder":
-        self.style(BgColor.cyan)
-        return self
+        pass
 
     @property
     def bg_white(self) -> "ChalkBuilder":
-        self.style(BgColor.white)
-        return self
+        pass
 
     @property
     def bg_black_bright(self) -> "ChalkBuilder":
-        self.style(BgColor.black_bright)
-        return self
+        pass
 
     @property
     def bg_red_bright(self) -> "ChalkBuilder":
-        self.style(BgColor.red_bright)
-        return self
+        pass
 
     @property
     def bg_green_bright(self) -> "ChalkBuilder":
-        self.style(BgColor.green_bright)
-        return self
+        pass
 
     @property
     def bg_yellow_bright(self) -> "ChalkBuilder":
-        self.style(BgColor.yellow_bright)
-        return self
+        pass
 
     @property
     def bg_blue_bright(self) -> "ChalkBuilder":
-        self.style(BgColor.blue_bright)
-        return self
+        pass
 
     @property
     def bg_magenta_bright(self) -> "ChalkBuilder":
-        self.style(BgColor.magenta_bright)
-        return self
+        pass
 
     @property
     def bg_cyan_bright(self) -> "ChalkBuilder":
-        self.style(BgColor.cyan_bright)
-        return self
+        pass
 
     @property
     def bg_white_bright(self) -> "ChalkBuilder":
-        self.style(BgColor.white_bright)
-        return self
+        pass
 
     @property
     def bg_gray(self) -> "ChalkBuilder":
-        self.style(BgColor.gray)
-        return self
+        pass
 
     @property
     def bg_grey(self) -> "ChalkBuilder":
-        self.style(BgColor.grey)
-        return self
+        pass
 
     # rgb/hex
 
     def rgb(self, r: int, g: int, b: int) -> "ChalkBuilder":
-        code = get_code_from_rgb(r, g, b, self._mode, background=False)
-        if code is not None:
-            self._codes.append(code)
-        return self
+        pass
 
     def hex(self, hex: str) -> "ChalkBuilder":
-        r, g, b = hex_to_rgb(hex)
-        return self.rgb(r, g, b)
+        pass
 
     def bg_rgb(self, r: int, g: int, b: int) -> "ChalkBuilder":
-        code = get_code_from_rgb(r, g, b, self._mode, background=True)
-        if code is not None:
-            self._codes.append(code)
-        return self
+        pass
 
     def bg_hex(self, hex: str) -> "ChalkBuilder":
-        r, g, b = hex_to_rgb(hex)
-        return self.bg_rgb(r, g, b)
+        pass

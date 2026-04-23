@@ -19,247 +19,233 @@ class ChalkFactory:
     # Internal helpers
 
     def _create_generator_from_ansi_16_code(self, ansi_16_code: Ansi16Code) -> "ChalkBuilder":
-        if self._mode != ColorMode.AllOff:
-            on, off = ansi_16_code
-            codes = [Code(on=wrap_ansi_16(on), off=wrap_ansi_16(off))]
-        else:
-            codes = []
-        return ChalkBuilder(
-            mode=self._mode,
-            codes=codes,
-        )
+        pass
 
     # Color mode control
 
     def get_color_mode(self) -> ColorMode:
-        return self._mode
+        pass
 
     def set_color_mode(self, mode: ColorMode) -> None:
-        self._mode = mode
+        pass
 
     def disable_all_ansi(self) -> None:
-        self.set_color_mode(ColorMode.AllOff)
+        pass
 
     def enable_basic_colors(self) -> None:
-        self.set_color_mode(ColorMode.Basic16)
+        pass
 
     def enable_extended_colors(self) -> None:
-        self.set_color_mode(ColorMode.Extended256)
+        pass
 
     def enable_full_colors(self) -> None:
-        self.set_color_mode(ColorMode.FullTrueColor)
+        pass
 
     # General style function
 
     def style(self, code: Union[Code, Ansi16Code]) -> ChalkBuilder:
-        g = ChalkBuilder(self._mode, [])
-        g.style(code)
-        return g
+        pass
 
     # Modifiers
 
     @property
     def reset(self) -> ChalkBuilder:
-        return self._create_generator_from_ansi_16_code(Mod.reset)
+        pass
 
     @property
     def bold(self) -> ChalkBuilder:
-        return self._create_generator_from_ansi_16_code(Mod.bold)
+        pass
 
     @property
     def dim(self) -> ChalkBuilder:
-        return self._create_generator_from_ansi_16_code(Mod.dim)
+        pass
 
     @property
     def italic(self) -> ChalkBuilder:
-        return self._create_generator_from_ansi_16_code(Mod.italic)
+        pass
 
     @property
     def underline(self) -> ChalkBuilder:
-        return self._create_generator_from_ansi_16_code(Mod.underline)
+        pass
 
     @property
     def overline(self) -> ChalkBuilder:
-        return self._create_generator_from_ansi_16_code(Mod.overline)
+        pass
 
     @property
     def inverse(self) -> ChalkBuilder:
-        return self._create_generator_from_ansi_16_code(Mod.inverse)
+        pass
 
     @property
     def hidden(self) -> ChalkBuilder:
-        return self._create_generator_from_ansi_16_code(Mod.hidden)
+        pass
 
     @property
     def strikethrough(self) -> ChalkBuilder:
-        return self._create_generator_from_ansi_16_code(Mod.strikethrough)
+        pass
 
     @property
     def visible(self) -> "ChalkBuilder":
-        return ChalkBuilder(mode=self._mode, codes=[]).visible
+        pass
 
     # Foreground colors
 
     @property
     def black(self) -> ChalkBuilder:
-        return self._create_generator_from_ansi_16_code(Color.black)
+        pass
 
     @property
     def red(self) -> ChalkBuilder:
-        return self._create_generator_from_ansi_16_code(Color.red)
+        pass
 
     @property
     def green(self) -> ChalkBuilder:
-        return self._create_generator_from_ansi_16_code(Color.green)
+        pass
 
     @property
     def yellow(self) -> ChalkBuilder:
-        return self._create_generator_from_ansi_16_code(Color.yellow)
+        pass
 
     @property
     def blue(self) -> ChalkBuilder:
-        return self._create_generator_from_ansi_16_code(Color.blue)
+        pass
 
     @property
     def magenta(self) -> ChalkBuilder:
-        return self._create_generator_from_ansi_16_code(Color.magenta)
+        pass
 
     @property
     def cyan(self) -> ChalkBuilder:
-        return self._create_generator_from_ansi_16_code(Color.cyan)
+        pass
 
     @property
     def white(self) -> ChalkBuilder:
-        return self._create_generator_from_ansi_16_code(Color.white)
+        pass
 
     @property
     def black_bright(self) -> ChalkBuilder:
-        return self._create_generator_from_ansi_16_code(Color.black_bright)
+        pass
 
     @property
     def red_bright(self) -> ChalkBuilder:
-        return self._create_generator_from_ansi_16_code(Color.red_bright)
+        pass
 
     @property
     def green_bright(self) -> ChalkBuilder:
-        return self._create_generator_from_ansi_16_code(Color.green_bright)
+        pass
 
     @property
     def yellow_bright(self) -> ChalkBuilder:
-        return self._create_generator_from_ansi_16_code(Color.yellow_bright)
+        pass
 
     @property
     def blue_bright(self) -> ChalkBuilder:
-        return self._create_generator_from_ansi_16_code(Color.blue_bright)
+        pass
 
     @property
     def magenta_bright(self) -> ChalkBuilder:
-        return self._create_generator_from_ansi_16_code(Color.magenta_bright)
+        pass
 
     @property
     def cyan_bright(self) -> ChalkBuilder:
-        return self._create_generator_from_ansi_16_code(Color.cyan_bright)
+        pass
 
     @property
     def white_bright(self) -> ChalkBuilder:
-        return self._create_generator_from_ansi_16_code(Color.white_bright)
+        pass
 
     @property
     def gray(self) -> ChalkBuilder:
-        return self._create_generator_from_ansi_16_code(Color.gray)
+        pass
 
     @property
     def grey(self) -> ChalkBuilder:
-        return self._create_generator_from_ansi_16_code(Color.grey)
+        pass
 
     # Background colors
 
     @property
     def bg_black(self) -> ChalkBuilder:
-        return self._create_generator_from_ansi_16_code(BgColor.black)
+        pass
 
     @property
     def bg_red(self) -> ChalkBuilder:
-        return self._create_generator_from_ansi_16_code(BgColor.red)
+        pass
 
     @property
     def bg_green(self) -> ChalkBuilder:
-        return self._create_generator_from_ansi_16_code(BgColor.green)
+        pass
 
     @property
     def bg_yellow(self) -> ChalkBuilder:
-        return self._create_generator_from_ansi_16_code(BgColor.yellow)
+        pass
 
     @property
     def bg_blue(self) -> ChalkBuilder:
-        return self._create_generator_from_ansi_16_code(BgColor.blue)
+        pass
 
     @property
     def bg_magenta(self) -> ChalkBuilder:
-        return self._create_generator_from_ansi_16_code(BgColor.magenta)
+        pass
 
     @property
     def bg_cyan(self) -> ChalkBuilder:
-        return self._create_generator_from_ansi_16_code(BgColor.cyan)
+        pass
 
     @property
     def bg_white(self) -> ChalkBuilder:
-        return self._create_generator_from_ansi_16_code(BgColor.white)
+        pass
 
     @property
     def bg_black_bright(self) -> ChalkBuilder:
-        return self._create_generator_from_ansi_16_code(BgColor.black_bright)
+        pass
 
     @property
     def bg_red_bright(self) -> ChalkBuilder:
-        return self._create_generator_from_ansi_16_code(BgColor.red_bright)
+        pass
 
     @property
     def bg_green_bright(self) -> ChalkBuilder:
-        return self._create_generator_from_ansi_16_code(BgColor.green_bright)
+        pass
 
     @property
     def bg_yellow_bright(self) -> ChalkBuilder:
-        return self._create_generator_from_ansi_16_code(BgColor.yellow_bright)
+        pass
 
     @property
     def bg_blue_bright(self) -> ChalkBuilder:
-        return self._create_generator_from_ansi_16_code(BgColor.blue_bright)
+        pass
 
     @property
     def bg_magenta_bright(self) -> ChalkBuilder:
-        return self._create_generator_from_ansi_16_code(BgColor.magenta_bright)
+        pass
 
     @property
     def bg_cyan_bright(self) -> ChalkBuilder:
-        return self._create_generator_from_ansi_16_code(BgColor.cyan_bright)
+        pass
 
     @property
     def bg_white_bright(self) -> ChalkBuilder:
-        return self._create_generator_from_ansi_16_code(BgColor.white_bright)
+        pass
 
     @property
     def bg_gray(self) -> ChalkBuilder:
-        return self._create_generator_from_ansi_16_code(BgColor.gray)
+        pass
 
     @property
     def bg_grey(self) -> ChalkBuilder:
-        return self._create_generator_from_ansi_16_code(BgColor.grey)
+        pass
 
     # rgb/hex
 
     def rgb(self, r: int, g: int, b: int) -> ChalkBuilder:
-        code = get_code_from_rgb(r, g, b, self._mode, background=False)
-        return ChalkBuilder(self._mode, [code] if code is not None else [])
+        pass
 
     def hex(self, hex: str) -> ChalkBuilder:
-        r, g, b = hex_to_rgb(hex)
-        return self.rgb(r, g, b)
+        pass
 
     def bg_rgb(self, r: int, g: int, b: int) -> ChalkBuilder:
-        code = get_code_from_rgb(r, g, b, self._mode, background=True)
-        return ChalkBuilder(self._mode, [code] if code is not None else [])
+        pass
 
     def bg_hex(self, hex: str) -> ChalkBuilder:
-        r, g, b = hex_to_rgb(hex)
-        return self.bg_rgb(r, g, b)
+        pass
